@@ -11,7 +11,7 @@ This is a list of things to consider if you're running out of memory. Many of th
 
 2. Train fewer layers. If you're starting from pre-trained COCO or Imagenet weights then the early layers are already trained to extract low-level features and you can benefit from that. Especially if your images are also natural images like the ones in COCO and Imagenet. 
     ```python
-    model.train(..., layers='heads', ...)  # Train head branches above the backbone (least memory)
+    model.train(..., layers='heads', ...)  # Train heads branches (least memory)
     model.train(..., layers='3+', ...)     # Train resnet stage 3 and up
     model.train(..., layers='4+', ...)     # Train resnet stage 4 and up
     model.train(..., layers='all', ...)    # Train all layers (most memory)
