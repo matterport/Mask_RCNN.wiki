@@ -48,3 +48,23 @@ This is a list of things to consider if you're running out of memory. Many of th
     ```
 
 **Important:** Each of these changes has implications on training time and final accuracy. Read the comments next to each setting in [config.py](https://github.com/matterport/Mask_RCNN/blob/master/mrcnn/config.py) and refer to the code and the Mask RCNN paper to assess the full impact of each change.
+
+
+## Training with RGB-D or Grayscale images
+
+The model is designed to work with RGB images. But if your images are grayscale (1 color channel),
+or RGB-D (3 color + 1 depth channels) then you'd need to change a few places in the code to 
+accommodate your input.
+
+This is a list of the places in the code that you need to update, collected from answers in
+the Issues section. Here N is the number of channels (1 for grayscale, 4 for RGB-D):
+
+1. In `config.py` find the line that sets the value of `IMAGE_SHAPE` and change the last dimension from 3 to N.
+2. In your Config class, change MEAN_PIXEL from 3 values to N values. 
+3. The `load_image()` method in the `Dataset` class is designed for RGB. It converts Grayscale images to RGB and removes the 4th channel if present (because typically it's an alpha channel). You'll need to override this method to handle your images.
+4. Since you're changing the shape of the input, the shape of the first Conv layer will change as well. So you can't use the provided pre-trained weights. To get around that, use the `exclude` parameter when you load the weights to exclude the first layer. Then you'll need to train heads + 1 layer (or train all layers).
+
+
+
+
+
